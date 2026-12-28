@@ -1,0 +1,122 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Services médicaux - Medisecure{% endblock %}
+
+{% block body %}
+<div class="container-xl py-4">
+
+    {# En-tête #}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-1">Services médicaux</h1>
+            <div class="text-muted">
+                Consultez et gérez les services proposés par Medisecure.
+            </div>
+        </div>
+
+        <a href="{{ path('app_service_new') }}" class="btn btn-primary">
+            <i class="ti ti-plus"></i>
+            Ajouter un service
+        </a>
+    </div>
+
+    {# Nombre de services #}
+    <div class="mb-3">
+        <span class="text-muted">
+            {{ services|length }} service(s) disponible(s)
+        </span>
+    </div>
+
+    {# Liste des services #}
+    <div class="row row-cards">
+
+        {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100">
+
+                    {# Image #}
+                    {% if service.image and service.image matches '/^[a-f0-9]+\\.(jpg|jpeg|png|webp)$/i' %}
+                        <img
+                            src="{{ asset('uploads/services/' ~ service.image) }}"
+                            class="card-img-top admin-service-img"
+                            alt="{{ service.nom }}"
+                        >
+                    {% else %}
+                        <div class="bg-light d-flex align-items-center justify-content-center admin-service-placeholder">
+                            <i class="ti ti-stethoscope text-secondary admin-icon-lg"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h3 class="card-title mb-2">
+                            {{ service.nom }}
+                        </h3>
+
+                        <div class="text-muted mb-3">
+                            {{ service.specialite.nom }}
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <div>
+                                <div class="text-muted small">Prix</div>
+                                <strong>{{ service.prix }} DT</strong>
+                            </div>
+
+                            <div>
+                                <div class="text-muted small">Durée</div>
+                                <strong>{{ service.duree }} minutes</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {# Actions #}
+                    <div class="card-footer d-flex gap-2">
+
+                        <a href="{{ path('app_service_show', {id: service.id}) }}"
+                           class="btn btn-outline-secondary flex-fill">
+                            <i class="ti ti-eye"></i>
+                            Voir
+                        </a>
+
+                        <a href="{{ path('app_service_edit', {id: service.id}) }}"
+                           class="btn btn-primary flex-fill">
+                            <i class="ti ti-edit"></i>
+                            Modifier
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="ti ti-stethoscope text-muted admin-icon-md"></i>
+
+                        <h3 class="mt-3">Aucun service disponible</h3>
+
+                        <p class="text-muted">
+                            Commencez par ajouter votre premier service médical.
+                        </p>
+
+                        <a href="{{ path('app_service_new') }}"
+                           class="btn btn-primary">
+                            Ajouter un service
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

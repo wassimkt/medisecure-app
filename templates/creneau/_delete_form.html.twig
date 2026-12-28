@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_creneau_delete', {'id': creneau.id}) }}" data-confirm="Voulez-vous vraiment supprimer ce créneau ?">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ creneau.id) }}">
+    <button type="submit" class="btn btn-outline-danger">Supprimer</button>
+</form>
